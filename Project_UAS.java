@@ -59,10 +59,10 @@ import java.util.Scanner;
                         inputTanggal();
                         break;
                     case 5:
-                        System.out.println("Proses pengembalian alat:");
+                        pengembalian();
                         break;
                     case 6:
-                        System.out.println("Proses pembayaran & kembalian:");
+                        pembayaran();
                         break;
                     case 0:
                         System.out.println("Terima kasih telah menggunakan layanan kami.");
@@ -119,7 +119,7 @@ import java.util.Scanner;
                 }
                 int angka = sc.nextInt();
                 sc.nextLine();
-                if (angka < 0 || angka > 9999999999) {
+                if (angka < min || angka > max) {
                     System.out.println("Angka harus antara " + min + " dan " + max);
                 } else {
                     return angka;
@@ -199,7 +199,7 @@ import java.util.Scanner;
 
             System.out.println("\n=== RINCIAN ===");
             System.out.println("Peminjam : " + namaPeminjam);
-            System.out.println("No HP    : " + noHp);
+            System.out.println("No HP    : " + noTelpPeminjam);
             System.out.println("Lama sewa: " + lamaSewa + " hari");
             for (int i = 0; i < kodeAlat.length; i++) {
                 if (jumlahSewa[i] > 0) {
